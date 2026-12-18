@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Design tokens — the single source of truth for colour, type, spacing,
+   motion and layering. Never hardcode a value here that already has a token.
+   ========================================================================== */
+:root {
+  /* ---- Brand palette ---------------------------------------------------- */
+  --color-cosmic-black: #060106;
+  --color-deep-charcoal: #120d12;
+  --color-warm-black: #1b1517;
+  --color-antique-gold: #dba452;
+  --color-muted-gold: #745330;
+  --color-champagne: #c4baa7;
+  --color-earth-brown: #5f2f22;
+
+  --color-terracotta: #c65a1f;
+  --color-muted-indigo: #6a6f8e;
+  --color-warm-cream: #fff4e6;
+  --color-soft-gold: #fbd9a6;
+  --color-amber: #f99e11;
+  --color-deep-rust: #c33317;
+  --color-warm-taupe: #c6ae95;
+  --color-light-amber: #fece69;
+  --color-white: #ffffff;
+
+  /* ---- Semantic surfaces ------------------------------------------------ */
+  --surface-page: var(--color-cosmic-black);
+  --surface-raised: var(--color-deep-charcoal);
+  --surface-card: #160f13;
+  --surface-card-hover: #1e1519;
+  --surface-warm: var(--color-warm-black);
+  --surface-parchment: #f6ead6;
+  --surface-parchment-deep: #efdcc0;
+  --surface-glass: rgba(27, 21, 23, 0.62);
+  --surface-overlay: rgba(6, 1, 6, 0.78);
+  --surface-input: rgba(255, 244, 230, 0.04);
+  --surface-input-focus: rgba(255, 244, 230, 0.07);
+
+  /* ---- Text ------------------------------------------------------------- */
+  --text-primary: var(--color-warm-cream);
+  --text-secondary: var(--color-champagne);
+  --text-muted: #8f8679;
+  --text-accent: var(--color-antique-gold);
+  --text-on-gold: var(--color-cosmic-black);
+  --text-ink: #2a1712;
+  --text-ink-muted: #6b4a3a;
+  --text-error: #f08a6c;
+  --text-success: #b9d68a;
+
+  /* ---- Borders ---------------------------------------------------------- */
+  --border-subtle: rgba(219, 164, 82, 0.14);
+  --border-default: rgba(219, 164, 82, 0.26);
+  --border-strong: rgba(219, 164, 82, 0.55);
+  --border-ink: rgba(95, 47, 34, 0.22);
+  --border-error: rgba(240, 138, 108, 0.7);
+
+  /* ---- Gradients -------------------------------------------------------- */
+  --gradient-gold: linear-gradient(135deg, #f3c77f 0%, #dba452 45%, #b07a35 100%);
+  --gradient-gold-text: linear-gradient(100deg, #fbd9a6 0%, #dba452 55%, #c98a3c 100%);
+  --gradient-card: linear-gradient(160deg, rgba(219, 164, 82, 0.07) 0%, rgba(219, 164, 82, 0) 45%);
+  --gradient-hairline: linear-gradient(90deg, transparent, rgba(219, 164, 82, 0.55), transparent);
+  --glow-gold: radial-gradient(circle, rgba(219, 164, 82, 0.22) 0%, rgba(219, 164, 82, 0) 70%);
+
+  /* ---- Typography ------------------------------------------------------- */
+  --font-heading: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-body: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Mangal", sans-serif;
+
+  --fs-display: clamp(2.9rem, 1.6rem + 4.6vw, 5.4rem);
+  --fs-h1: clamp(2.5rem, 1.7rem + 3vw, 4.2rem);
+  --fs-h2: clamp(2.1rem, 1.5rem + 2.2vw, 3.4rem);
+  --fs-h3: clamp(1.45rem, 1.25rem + 0.7vw, 1.85rem);
+  --fs-h4: 1.2rem;
+  --fs-lead: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-xs: 0.75rem;
+
+  --lh-tight: 1.06;
+  --lh-heading: 1.15;
+  --lh-body: 1.7;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --tracking-eyebrow: 0.22em;
+  --tracking-wide: 0.06em;
+
+  /* ---- Spacing (8px rhythm) --------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+
+  --section-spacing: clamp(4.5rem, 3rem + 5vw, 6.875rem);
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --container-width: 1240px;
+  --container-narrow: 860px;
+  --container-padding: clamp(1.125rem, 0.6rem + 2.4vw, 2rem);
+  --navbar-height: 76px;
+  --announcement-height: 40px;
+
+  /* ---- Radius ----------------------------------------------------------- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --border-radius-card: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows ---------------------------------------------------------- */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 18px 40px -18px rgba(0, 0, 0, 0.75);
+  --shadow-lift: 0 28px 60px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(219, 164, 82, 0.22);
+  --shadow-gold: 0 10px 30px -10px rgba(219, 164, 82, 0.55);
+  --shadow-parchment: 0 18px 40px -22px rgba(95, 47, 34, 0.45);
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 600ms;
+  --duration-reveal: 900ms;
+
+  /* ---- Layers ----------------------------------------------------------- */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 50;
+  --z-navbar: 100;
+  --z-drawer: 200;
+  --z-dialog: 300;
+  --z-toast: 400;
+}

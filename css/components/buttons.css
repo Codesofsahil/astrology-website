@@ -1,0 +1,211 @@
+/* Buttons */
+.btn {
+  --btn-pad-y: 0.9rem;
+  --btn-pad-x: 1.6rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    background-color var(--duration-base),
+    border-color var(--duration-base),
+    color var(--duration-base);
+}
+
+.btn .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.btn:hover .icon--arrow {
+  transform: translateX(4px);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Primary — gold with a soft sheen sweep */
+.btn--primary {
+  background: var(--gradient-gold);
+  color: var(--text-on-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease-out);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -12px rgba(219, 164, 82, 0.7);
+}
+
+.btn--primary:hover::after {
+  transform: translateX(120%);
+}
+
+/* Outline — for secondary actions on dark surfaces */
+.btn--outline {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  background: rgba(255, 244, 230, 0.02);
+}
+
+.btn--outline:hover {
+  border-color: var(--color-antique-gold);
+  background: rgba(219, 164, 82, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Ghost — text-level action */
+.btn--ghost {
+  --btn-pad-x: 0.25rem;
+  min-height: 40px;
+  color: var(--text-accent);
+  border-radius: var(--radius-sm);
+}
+
+.btn--ghost:hover {
+  color: var(--color-soft-gold);
+}
+
+/* Ink — for parchment surfaces */
+.btn--ink {
+  background: var(--text-ink);
+  color: var(--color-warm-cream);
+}
+
+.btn--ink:hover {
+  background: var(--color-earth-brown);
+  transform: translateY(-2px);
+}
+
+.btn--sm {
+  --btn-pad-y: 0.55rem;
+  --btn-pad-x: 1.1rem;
+  min-height: 40px;
+  font-size: var(--fs-small);
+}
+
+.btn--lg {
+  --btn-pad-y: 1.05rem;
+  --btn-pad-x: 2rem;
+  font-size: 1rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Loading state */
+.btn.is-loading {
+  color: transparent;
+  pointer-events: none;
+}
+
+.btn.is-loading::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--text-on-gold);
+  border-right-color: transparent;
+  animation: spinner 0.7s linear infinite;
+}
+
+.btn--outline.is-loading::before {
+  border-color: var(--color-antique-gold);
+  border-right-color: transparent;
+}
+
+/* Icon-only round button */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  background: rgba(255, 244, 230, 0.02);
+  transition:
+    background-color var(--duration-base),
+    border-color var(--duration-base),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.icon-btn:hover {
+  border-color: var(--color-antique-gold);
+  background: rgba(219, 164, 82, 0.12);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.icon-btn .icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Chips (filters / tabs) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  background: rgba(255, 244, 230, 0.02);
+  transition:
+    color var(--duration-fast),
+    background-color var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.chip:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.chip[aria-pressed="true"],
+.chip[aria-selected="true"] {
+  color: var(--text-on-gold);
+  background: var(--color-antique-gold);
+  border-color: var(--color-antique-gold);
+}

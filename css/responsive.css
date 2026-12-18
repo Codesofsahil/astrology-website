@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Global responsive adjustments. Component-specific breakpoints live with
+   their component (mobile-first, min-width). This file only handles
+   cross-cutting layout concerns.
+   Breakpoints: 560 · 640 · 760 · 900 · 1024 · 1100 · 1180 px
+   ========================================================================== */
+
+@media (min-width: 900px) {
+  .section-header--split {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 767px) {
+  .section-header {
+    margin-bottom: var(--space-7);
+  }
+
+  .page-hero__art {
+    right: -45%;
+    opacity: 0.25;
+    width: 110vw;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --navbar-height: 68px;
+  }
+
+  .btn--lg {
+    --btn-pad-x: 1.5rem;
+  }
+
+  .dialog__actions .btn,
+  .reading__actions .btn,
+  .service-detail__actions .btn,
+  .final-cta__actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* Large desktops: a little more breathing room */
+@media (min-width: 1440px) {
+  :root {
+    --container-width: 1280px;
+  }
+}

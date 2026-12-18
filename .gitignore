@@ -1,0 +1,15 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Logs and local env files
+*.log
+.env
+.env.*
+
+# Tool caches / local deploy state
+.ruff_cache/
+.netlify/

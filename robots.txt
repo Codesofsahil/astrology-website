@@ -1,0 +1,8 @@
+# Demo build: keep out of search indexes until launch.
+# At launch, replace with:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://<client-domain>/sitemap.xml
+# and remove the <meta name="robots" content="noindex, nofollow"> tags from the pages.
+User-agent: *
+Disallow: /

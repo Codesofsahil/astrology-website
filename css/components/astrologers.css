@@ -1,0 +1,274 @@
+/* Astrologer discovery: filters, cards, profile dialog */
+.directory-toolbar {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-card);
+  background: var(--surface-raised);
+}
+
+.directory-toolbar__filters {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.directory-toolbar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.directory-search {
+  position: relative;
+}
+
+.directory-search .icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.directory-search .field__input {
+  padding-left: 46px;
+}
+
+.astrologer-grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.astrologer-card {
+  overflow: hidden;
+}
+
+.astrologer-card__media {
+  position: relative;
+  aspect-ratio: 8 / 7;
+  overflow: hidden;
+  background: var(--surface-raised);
+}
+
+.astrologer-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.astrologer-card:hover .astrologer-card__media img {
+  transform: scale(1.04);
+}
+
+.availability {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(6, 1, 6, 0.78);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(6px);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.availability__dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.availability--online .availability__dot {
+  background: #8fd18b;
+}
+
+.availability--online .availability__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: ping 1.8s ease-out infinite;
+}
+
+.availability--busy .availability__dot {
+  background: var(--color-amber);
+}
+
+.astrologer-card__sample {
+  position: absolute;
+  right: var(--space-3);
+  top: var(--space-3);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(6, 1, 6, 0.7);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.astrologer-card__body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  flex: 1;
+  align-content: start;
+}
+
+.astrologer-card__name {
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.astrologer-card__spec {
+  font-size: var(--fs-small);
+  color: var(--text-accent);
+  font-weight: var(--fw-medium);
+}
+
+.astrologer-card__facts {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  font-size: var(--fs-small);
+}
+
+.astrologer-card__facts li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.astrologer-card__facts .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+}
+
+.astrologer-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.price {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  color: var(--text-primary);
+}
+
+.price small {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.astrologer-card__actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-2);
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+.astrologer-card__actions .btn {
+  padding-inline: 0.5rem;
+}
+
+.directory-note {
+  margin-top: var(--space-6);
+  text-align: center;
+}
+
+/* Profile dialog layout */
+.profile {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.profile__media {
+  overflow: hidden;
+  border-radius: var(--border-radius-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.profile__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.profile__facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.profile__fact {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 244, 230, 0.02);
+}
+
+.profile__fact dt {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.profile__fact dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: var(--fw-medium);
+}
+
+@media (max-width: 639px) {
+  .astrologer-card__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .astrologer-card__media img {
+    object-position: center 30%;
+  }
+}
+
+@media (min-width: 640px) {
+  .astrologer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+@media (min-width: 1100px) {
+  .astrologer-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .directory-toolbar__filters {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}

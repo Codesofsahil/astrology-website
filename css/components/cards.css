@@ -1,0 +1,195 @@
+/* Generic card system + feature and blog cards */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-card);
+  background: var(--gradient-card), var(--surface-card);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    border-color var(--duration-base),
+    box-shadow var(--duration-base),
+    background-color var(--duration-base);
+}
+
+.card--interactive:hover,
+.card--interactive:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-lift);
+}
+
+.card__body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.card__title {
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.card__text {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* ---- Feature (icon + text) ------------------------------------------- */
+.feature {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.feature__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--border-default);
+  background: radial-gradient(circle at 30% 30%, rgba(219, 164, 82, 0.2), rgba(219, 164, 82, 0.02));
+  color: var(--text-accent);
+}
+
+.feature__icon .icon {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.4;
+}
+
+.feature__title {
+  font-size: 1.45rem;
+}
+
+.feature__text {
+  font-size: 0.95rem;
+}
+
+/* ---- Blog card --------------------------------------------------------- */
+.blog-grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.blog-card {
+  overflow: hidden;
+}
+
+.blog-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.blog-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.blog-card:hover .blog-card__media img {
+  transform: scale(1.05);
+}
+
+.blog-card__category {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(6, 1, 6, 0.75);
+  border: 1px solid var(--border-default);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.06em;
+  color: var(--color-soft-gold);
+  backdrop-filter: blur(6px);
+}
+
+.blog-card__meta {
+  display: flex;
+  gap: var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.blog-card__title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.blog-card__body {
+  flex: 1;
+  align-content: start;
+}
+
+.blog-card__more {
+  justify-self: start;
+  margin-top: var(--space-2);
+}
+
+.blog-card__more::after {
+  /* whole card is clickable via the Read More button */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* ---- Testimonial / quote ornaments shared ------------------------------ */
+.avatar-initials {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(135deg, var(--color-earth-brown), var(--color-warm-black));
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-soft-gold);
+}
+
+/* ---- Rating placeholder ---------------------------------------------- */
+.rating-placeholder {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-accent);
+}
+
+.rating-placeholder .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.rating-placeholder__label {
+  margin-left: 6px;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+@media (min-width: 700px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .blog-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .blog-grid--three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

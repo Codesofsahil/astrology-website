@@ -1,0 +1,125 @@
+/* Testimonial carousel */
+.carousel {
+  position: relative;
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.carousel__viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.carousel__track {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  transition: transform var(--duration-slow) var(--ease-out);
+  will-change: transform;
+}
+
+.carousel__slide {
+  flex: 0 0 100%;
+  padding-inline: var(--space-1);
+}
+
+.testimonial {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-8) var(--space-6) var(--space-6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(219, 164, 82, 0.1), transparent 70%),
+    var(--surface-card);
+  text-align: center;
+  justify-items: center;
+}
+
+.testimonial__mark {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  font-family: var(--font-heading);
+  font-size: 7rem;
+  line-height: 1;
+  color: var(--color-antique-gold);
+  opacity: 0.35;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.testimonial__quote {
+  max-width: 680px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.testimonial__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: left;
+}
+
+.testimonial__name {
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.testimonial__location {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.testimonial__topic {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.carousel__dots {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.carousel__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  background: var(--border-default);
+  transition: width var(--duration-base) var(--ease-out), background-color var(--duration-base);
+}
+
+.carousel__dot::before {
+  /* enlarged touch target */
+  content: "";
+  display: block;
+  margin: -12px;
+  width: calc(100% + 24px);
+  height: 34px;
+}
+
+.carousel__dot[aria-current="true"] {
+  width: 30px;
+  background: var(--color-antique-gold);
+}
+
+.carousel__note {
+  margin-top: var(--space-5);
+  text-align: center;
+}

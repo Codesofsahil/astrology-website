@@ -1,0 +1,114 @@
+/* Modal dialog (native <dialog>) and toast notifications */
+.dialog {
+  width: min(680px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse 80% 40% at 100% 0%, rgba(219, 164, 82, 0.1), transparent 70%),
+    var(--surface-raised);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+}
+
+.dialog[open] {
+  animation: dialog-in var(--duration-slow) var(--ease-out);
+}
+
+.dialog::backdrop {
+  background: var(--surface-overlay);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+.dialog__inner {
+  display: grid;
+  gap: var(--space-5);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: var(--space-6);
+}
+
+.dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.dialog__title {
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.dialog__close {
+  flex-shrink: 0;
+}
+
+.dialog__media {
+  overflow: hidden;
+  border-radius: var(--border-radius-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Toasts */
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-5);
+  z-index: var(--z-toast);
+  display: grid;
+  gap: var(--space-2);
+  width: min(460px, calc(100% - 2rem));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: rgba(18, 13, 18, 0.96);
+  box-shadow: var(--shadow-lift);
+  color: var(--text-primary);
+  font-size: var(--fs-small);
+  pointer-events: auto;
+  animation: fade-up 0.4s var(--ease-out);
+}
+
+.toast .icon {
+  margin-top: 2px;
+  color: var(--text-accent);
+}
+
+.toast.is-leaving {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all var(--duration-base);
+}
+
+@media (max-width: 480px) {
+  .dialog__inner {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .dialog__title {
+    font-size: 1.6rem;
+  }
+}

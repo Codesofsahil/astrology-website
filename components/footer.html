@@ -1,0 +1,67 @@
+<!-- Shared footer partial. Injected by js/components.js. -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html">
+          <img class="brand__mark" src="assets/logos/logo-mark.svg" alt="" width="42" height="42" loading="lazy" data-site-src="logos.mark" />
+          <span class="brand__text">
+            <span class="brand__name" data-site="brand.name"></span>
+            <span class="brand__tag" data-site="brand.tagline"></span>
+          </span>
+        </a>
+        <p class="footer__desc" data-site="brand.description"></p>
+        <ul class="footer__socials" role="list" data-footer-socials></ul>
+      </div>
+
+      <div class="footer__cols">
+        <nav aria-label="Explore">
+          <h2 class="footer__heading">Explore</h2>
+          <ul class="footer__list" data-footer-list="explore"></ul>
+        </nav>
+        <nav aria-label="Astrology services">
+          <h2 class="footer__heading">Services</h2>
+          <ul class="footer__list" data-footer-list="services"></ul>
+        </nav>
+        <nav aria-label="Free tools">
+          <h2 class="footer__heading">Free Tools</h2>
+          <ul class="footer__list" data-footer-list="tools"></ul>
+        </nav>
+        <div>
+          <h2 class="footer__heading">Contact</h2>
+          <ul class="footer__list footer__contact">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/interface/sprite.svg#mail"></use></svg>
+              <a data-site="contact.email" data-site-mailto="contact.email" href="contact.html"></a>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/interface/sprite.svg#phone"></use></svg>
+              <a data-site="contact.phoneDisplay" data-site-tel="contact.phoneHref" href="contact.html"></a>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/interface/sprite.svg#map-pin"></use></svg>
+              <span data-site="contact.address"></span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/interface/sprite.svg#clock"></use></svg>
+              <span data-site="contact.hours"></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer__disclaimer">
+      Astrology offers perspective and guidance; it is not a substitute for professional medical, legal, financial or
+      psychological advice. Astrologer profiles, testimonials, horoscopes and results on this demo site are illustrative samples.
+    </p>
+
+    <div class="footer__bottom">
+      <p>&copy; <span data-year></span> <span data-site="brand.name"></span>. All rights reserved.</p>
+      <ul class="footer__legal" role="list">
+        <li><a href="privacy.html" data-site-href="legal.privacy">Privacy Policy</a></li>
+        <li><a href="terms.html" data-site-href="legal.terms">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

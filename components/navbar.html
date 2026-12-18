@@ -1,0 +1,75 @@
+<!-- Shared navigation partial. Injected by js/components.js.
+     Text/links marked data-site* are filled from js/config/site-config.js;
+     menu items are rendered from js/config/navigation-config.js.
+     All relative paths are written from the site root. -->
+<div class="announcement" data-announcement>
+  <div class="container announcement__inner">
+    <svg class="icon announcement__mark" aria-hidden="true"><use href="assets/icons/interface/sprite.svg#sparkle"></use></svg>
+    <p>
+      <span data-site="announcement.text"></span>
+      <a class="announcement__link" href="kundli.html" data-site-href="announcement.href" data-site="announcement.linkLabel"></a>
+    </p>
+    <button class="announcement__close" type="button" aria-label="Dismiss announcement" data-announcement-close>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons/interface/sprite.svg#close"></use></svg>
+    </button>
+  </div>
+</div>
+
+<header class="site-header" data-site-header>
+  <nav class="navbar" aria-label="Primary">
+    <div class="container navbar__inner">
+      <a class="brand" href="index.html" data-brand-link>
+        <img class="brand__mark" src="assets/logos/logo-mark.svg" alt="" width="42" height="42" data-site-src="logos.mark" />
+        <span class="brand__text">
+          <span class="brand__name" data-site="brand.name"></span>
+          <span class="brand__tag" data-site="brand.tagline"></span>
+        </span>
+      </a>
+
+      <div class="nav-menu">
+        <ul class="nav-menu__list" data-nav-desktop></ul>
+      </div>
+
+      <div class="navbar__actions">
+        <button class="btn btn--ghost navbar__login" type="button" data-action="login">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/interface/sprite.svg#user"></use></svg>
+          <span data-site="cta.login.label"></span>
+        </button>
+        <a class="btn btn--primary btn--sm navbar__cta" href="astrologers.html" data-site-href="cta.book.href">
+          <span data-site="cta.book.label"></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-nav-toggle>
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" data-mobile-nav inert>
+  <div class="mobile-nav__backdrop" data-nav-close></div>
+  <div class="mobile-nav__panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="mobile-nav__head">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/logos/logo-mark.svg" alt="" width="42" height="42" data-site-src="logos.mark" />
+        <span class="brand__text">
+          <span class="brand__name" data-site="brand.name"></span>
+          <span class="brand__tag" data-site="brand.tagline"></span>
+        </span>
+      </a>
+      <button class="icon-btn" type="button" aria-label="Close menu" data-nav-close>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/interface/sprite.svg#close"></use></svg>
+      </button>
+    </div>
+    <ul class="mobile-nav__list" data-nav-mobile></ul>
+    <div class="mobile-nav__footer">
+      <a class="btn btn--primary btn--block" href="astrologers.html" data-site-href="cta.book.href">
+        <span data-site="cta.book.label"></span>
+      </a>
+      <button class="btn btn--outline btn--block" type="button" data-action="login">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/interface/sprite.svg#user"></use></svg>
+        <span data-site="cta.login.label"></span>
+      </button>
+    </div>
+  </div>
+</div>

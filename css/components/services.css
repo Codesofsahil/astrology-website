@@ -1,0 +1,194 @@
+/* Services — homepage grid and services page detail rows */
+.services-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.service-card {
+  overflow: hidden;
+  padding: var(--space-5);
+  gap: var(--space-4);
+}
+
+.service-card::before {
+  /* gold edge that appears on hover */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--gradient-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.service-card__index {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.service-card__emblem {
+  width: 96px;
+  height: 96px;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.service-card:hover .service-card__emblem {
+  transform: rotate(-12deg) scale(1.04);
+}
+
+.service-card__title {
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.service-card__text {
+  flex: 1;
+  font-size: 0.93rem;
+}
+
+.service-card__link {
+  justify-self: start;
+  align-self: flex-start;
+}
+
+.service-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- Services page detail -------------------------------------------- */
+.service-detail-list {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.service-detail {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-card), var(--surface-card);
+  scroll-margin-top: calc(var(--navbar-height) + var(--space-6));
+}
+
+.service-detail:target {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-gold);
+}
+
+.service-detail__media {
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  border-radius: var(--border-radius-card);
+  background:
+    radial-gradient(circle, rgba(219, 164, 82, 0.14), transparent 70%),
+    var(--surface-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.service-detail__media img {
+  width: min(220px, 70%);
+}
+
+.service-detail__content {
+  display: grid;
+  gap: var(--space-4);
+  align-content: center;
+}
+
+.service-detail__benefits {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+}
+
+.service-detail__benefits li {
+  display: flex;
+  gap: var(--space-3);
+  font-size: 0.95rem;
+}
+
+.service-detail__benefits .icon {
+  margin-top: 4px;
+  color: var(--text-accent);
+}
+
+.service-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.service-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+}
+
+/* Phones: compact horizontal service cards */
+@media (max-width: 639px) {
+  .service-card {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    column-gap: var(--space-4);
+    row-gap: var(--space-2);
+    align-items: start;
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .service-card__index {
+    display: none;
+  }
+
+  .service-card__emblem {
+    grid-row: 1 / span 3;
+    width: 64px;
+    height: 64px;
+  }
+
+  .service-card__title {
+    font-size: 1.4rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .service-detail {
+    grid-template-columns: 320px 1fr;
+    padding: var(--space-7);
+  }
+
+  .service-detail:nth-child(even) {
+    grid-template-columns: 1fr 320px;
+  }
+
+  .service-detail:nth-child(even) .service-detail__media {
+    order: 2;
+  }
+}
+
+@media (min-width: 1100px) {
+  .services-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
